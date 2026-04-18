@@ -1,0 +1,6 @@
+{
+  "name": "Directus Migrator",
+  "description": "A professional tool to migrate schema, data, and assets between Directus instances using official schema snapshots and folder-aware asset transfers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

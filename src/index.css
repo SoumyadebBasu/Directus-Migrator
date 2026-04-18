@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
+  
+  --color-bg: #0F1115;
+  --color-surface: #1A1D23;
+  --color-border: #2D333D;
+  --color-accent: #607D8B;
+  --color-success: #4CAF50;
+  --color-warning: #FFC107;
+  --color-text-main: #E0E0E0;
+  --color-text-dim: #90A4AE;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text-main font-sans selection:bg-accent selection:text-white;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+  }
+}
+
+.pane {
+  @apply bg-bg p-8 flex flex-col;
+}
+
+.pane-title {
+  @apply text-[11px] uppercase tracking-wider text-text-dim mb-2;
+}
+
+.metric-card {
+  @apply p-4 border border-border rounded-lg bg-surface;
+}
+
+.metric-value {
+  @apply text-2xl font-light mb-1;
+}
+
+.metric-label {
+  @apply text-[10px] text-text-dim uppercase;
+}
+
+.bridge-center {
+  @apply bg-surface border border-border rounded-xl shadow-2xl p-6 w-[360px] z-10;
+}
+
+.progress-bar-bg {
+  @apply h-1 bg-border rounded overflow-hidden;
+}
+
+.console {
+  @apply h-[180px] bg-black border-t border-border p-4 font-mono text-[11px] overflow-hidden;
+}
+
+.log-line {
+  @apply mb-1 opacity-80;
+}
+
+.log-line.dim { @apply text-[#555]; }
+.log-line.info { @apply text-[#00BFFF]; }
+.log-line.success { @apply text-success; }
+.log-line.error { @apply text-red-500; }
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border hover:bg-text-dim/40;
+}
