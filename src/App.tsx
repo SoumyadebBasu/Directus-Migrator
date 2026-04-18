@@ -484,13 +484,14 @@ export default function App() {
     <div className="flex flex-col h-screen">
       {/* Header */}
       <header className="h-16 px-8 border-b border-border flex items-center justify-between bg-surface">
-        <div className="font-bold tracking-[2px] uppercase text-sm text-text-main">
-          Directus Transporter
+        <div className="font-bold tracking-[2px] uppercase text-sm text-text-main flex items-center gap-2">
+          <Database className="w-4 h-4 text-accent" />
+          Directus Instance Migrator
         </div>
         <div className="flex items-center gap-3">
-          <span className="font-mono text-[10px] bg-border px-2 py-1 rounded text-text-dim">v2.4.0-stable</span>
+          <span className="font-mono text-[10px] bg-border px-2 py-1 rounded text-text-dim">v1.1.0</span>
           <div className="w-[1px] h-4 bg-border" />
-          <span className="text-xs text-text-dim">User: admin@directus.io</span>
+          <span className="text-xs text-text-dim font-mono">Environment: Local Client</span>
         </div>
       </header>
 
