@@ -39,6 +39,7 @@ export default function App() {
   const [source, setSource] = useState<DirectusConfig>({ url: '', token: '' });
   const [destination, setDestination] = useState<DirectusConfig>({ url: '', token: '' });
   const [wipeOnStart, setWipeOnStart] = useState<boolean>(false);
+  const [wipeVerificationText, setWipeVerificationText] = useState<string>('');
   const [state, setState] = useState<MigrationState>({
     status: 'idle',
     progress: 0,
@@ -650,10 +651,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* Floating Bridge Center */}
+        {/* Central Migration Controller */}
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] bg-surface border border-border rounded-2xl shadow-[0_0_80px_rgba(0,0,0,0.6)] p-8 z-10">
           <div className="text-center mb-10 border-b border-border pb-6">
-            <div className="text-[10px] text-text-dim uppercase tracking-[0.3em] font-bold mb-2">Bridge_Command_Module</div>
+            <div className="text-[10px] text-text-dim uppercase tracking-[0.3em] font-bold mb-2">Migration_Control_Center</div>
             <div className="text-xl font-light text-text-main">
               {state.status === 'idle' ? 'Ready for Handshake' : 
                state.status === 'analyzing' ? 'Analyzing Instances' :
@@ -665,24 +666,30 @@ export default function App() {
 
           <div className="space-y-6 mb-10">
              {/* Wipe Toggle */}
-             <div className="flex flex-col border border-border bg-bg/30 rounded-lg overflow-hidden transition-colors duration-300">
+             <div className={cn(
+                 "flex flex-col border rounded-lg overflow-hidden transition-colors duration-300",
+                 wipeOnStart ? "border-error/50 bg-error/5" : "border-border bg-bg/30"
+               )}>
                 <div className="flex items-center justify-between py-3 px-4">
                   <div className="space-y-0.5">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-text-dim block">Protocol</span>
-                      <span className="text-xs font-bold text-text-main">Clean Instance Migration</span>
+                      <span className={cn("text-[10px] font-mono uppercase tracking-wider block", wipeOnStart ? "text-error" : "text-text-dim")}>Protocol</span>
+                      <span className={cn("text-xs font-bold", wipeOnStart ? "text-error" : "text-text-main")}>Wipe Destination Server</span>
                   </div>
                   <button 
                     onClick={() => setWipeOnStart(!wipeOnStart)}
+                    disabled={state.status !== 'idle' && state.status !== 'error'}
                     className={cn(
-                      "w-10 h-5 rounded-full transition-colors relative",
+                      "w-12 h-6 rounded-full transition-colors relative cursor-pointer disabled:opacity-50",
                       wipeOnStart ? "bg-error" : "bg-border"
                     )}
                   >
                     <motion.div 
-                      className="absolute top-1 left-1 w-3 h-3 bg-white rounded-full"
-                      animate={{ x: wipeOnStart ? 20 : 0 }}
+                      className="absolute top-1 left-1 w-4 h-4 bg-white rounded-full flex items-center justify-center shadow-sm"
+                      animate={{ x: wipeOnStart ? 24 : 0 }}
                       transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                    />
+                    >
+                       {wipeOnStart && <div className="w-1.5 h-1.5 rounded-full bg-error animate-pulse" />}
+                    </motion.div>
                   </button>
                 </div>
                 <AnimatePresence>
@@ -691,16 +698,31 @@ export default function App() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      className="bg-error/10 border-t border-error/20 px-4 py-3"
+                      className="bg-error/10 border-t border-error/30 px-4 py-4 backdrop-blur-md flex flex-col gap-3"
                     >
-                      <div className="flex items-start gap-2">
-                         <AlertCircle className="w-4 h-4 text-error shrink-0 mt-0.5" />
-                         <div className="space-y-1">
-                           <p className="text-xs font-bold text-error">Destructive Action Warning</p>
-                           <p className="text-[11px] text-text-dim leading-relaxed">
-                             All existing collections and files on the destination instance will be permanently deleted before applying the source snapshot. This data cannot be recovered.
+                      <div className="flex items-start gap-3">
+                         <div className="p-1.5 bg-error/20 rounded-md shrink-0">
+                           <AlertCircle className="w-5 h-5 text-error animate-pulse" />
+                         </div>
+                         <div className="space-y-1.5">
+                           <p className="text-[13px] font-black uppercase text-error tracking-wide">Extremely Destructive Action</p>
+                           <p className="text-[11px] font-medium text-error flex items-center gap-1">
+                             <Trash2 className="w-3 h-3.5" /> EVERYTHING WILL BE DELETED.
+                           </p>
+                           <p className="text-[10px] text-text-dim/90 leading-relaxed font-mono">
+                             This will permanently vaporize all tables, schemas, folders, files, and relationships on the destination instance before applying the snapshot. <strong className="text-error font-bold block mt-1">There is no undo or recovery. Check this ONLY if you intend to completely obliterate the destination.</strong>
                            </p>
                          </div>
+                      </div>
+                      <div className="mt-2 bg-error/5 p-3 rounded border border-error/20">
+                         <label className="text-[10px] uppercase font-bold text-error tracking-widest block mb-2">Type "DESTROY" to confirm</label>
+                         <input 
+                           type="text" 
+                           placeholder="Type DESTROY"
+                           value={wipeVerificationText}
+                           onChange={e => setWipeVerificationText(e.target.value)}
+                           className="w-full bg-bg border border-error/40 p-2 text-xs outline-none focus:border-error text-error placeholder:text-error/30"
+                         />
                       </div>
                     </motion.div>
                   )}
@@ -747,10 +769,10 @@ export default function App() {
             <div className="space-y-3">
               <button 
                 onClick={state.sourceStats ? runMigration : startAnalysis}
-                disabled={state.status === 'analyzing'}
+                disabled={state.status === 'analyzing' || (state.sourceStats !== null && wipeOnStart && wipeVerificationText !== 'DESTROY')}
                 className="w-full bg-text-main text-bg font-bold uppercase tracking-[0.2em] p-4 rounded-lg text-xs hover:bg-white transition-all shadow-lg active:scale-[0.98] disabled:opacity-50"
               >
-                {state.status === 'analyzing' ? 'Processing Handshake...' : (state.sourceStats ? 'Execute System Sync' : 'Establish Connection')}
+                {state.status === 'analyzing' ? 'Processing Handshake...' : (state.sourceStats ? (wipeOnStart && wipeVerificationText !== 'DESTROY' ? 'Awaiting Destroy Confirmation' : 'Execute System Sync') : 'Establish Connection')}
               </button>
               {state.sourceStats && state.status === 'idle' && (
                 <button 

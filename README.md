@@ -4,15 +4,15 @@ A powerful, deadlock-proof, edge-case-hardened Single Page Application (SPA) des
 
 > **Note:** This tool was developed interactively using Google AI Studio. It is a product of AI-assisted engineering and iterative debugging!
 
-## Features
+## What It Does (Features)
 
-- **Schema Migration:** Safely migrates custom schemas and collections, gracefully skipping internal system conflicts.
-- **Relational Integrity:** Resolves complex cross-relational deadlocks (specifically handling Directus `alias` constraints) ensuring `O2M` / `M2M` relationships (like child image arrays) are perfectly preserved natively without orphans.
-- **Authentication Safety Nets:** Purposefully avoids syncing `directus_permissions` to prevent accidental logic-locks on your new deployment and preserves your destination Super Admin's static API Tokens.
-- **Asset Transfer:** Direct physical binary file download/upload between the source and destination instances.
-- **Wipe Destination Strategy:** Provides an optional, aggressively visually-guarded "Clean Instance" toggle sequence to purge the destination instance's data before syncing.
-- **Post-Migration Validation:** Includes a secondary pass after the migration to read the live Database row counts and confirm parity.
-- **Live Telemetry UI:** A technical `Bridge_Command_Module` themed terminal UI built with Framer Motion, mapping visual indicators to the exact phase of the process.
+- **Moves Your Data Structure:** Safely copies your tables, fields, and collections from one Directus server to another without messing up any internal system settings.
+- **Keeps Dependencies Intact:** If you have items linked together (like a blog post with a gallery of images, or articles linked to authors), this tool safely rebuilds those complex links on the new server without breaking.
+- **Protects Your Passwords & Logins:** It intentionally skips moving over user permissions. This ensures you never accidentally lock yourself out of your new database, and your destination's admin users stay safe.
+- **Copies Actual Files:** It doesn't just move text; it physically downloads and uploads your images, PDFs, and other assets to the new server.
+- **Optional "Fresh Start" Mode:** Includes a clear toggle to completely erase your destination server and start fresh before moving your data over (bundled with plenty of warnings so you don't do it by accident!).
+- **Double-Checks Its Work:** After the move is finished, it recounts all the records on both servers to give you peace of mind that every single item made it over successfully.
+- **Clear Visual Feedback:** Features a sleek, beautiful control center that shows you exactly what it's working on, step-by-step, so you're never left guessing.
 
 ## Tech Stack
 
@@ -31,10 +31,10 @@ This framework is completely portable and executes its requests client-side dire
 - Node.js (v18 or higher recommended)
 
 ### Installation
-1. Clone or download the repository to your local machine.
-2. Open your terminal in the extracted folder:
+1. Download the exported repository ZIP or clone the release to your local machine.
+2. Open your terminal and navigate into the extracted folder:
    ```bash
-   cd ./react-example
+   cd ./Directus-Migrator-v1.0.1
    ```
 3. Install package dependencies:
    ```bash
